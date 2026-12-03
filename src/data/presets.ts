@@ -16,7 +16,7 @@ export const QUIZ_PRESETS: InvitationConfig[] = [
     hintText: '영어로 숫자를 세어보세요. One, Two, Three...',
     validAnswers: ['E', 'EIGHT', '8'],
     revealMessage: '2027년 1월 1일 Game Room 1808 - New Start - 초대합니다.',
-    eventDate: '2027년 1월 1일 (금) PM 06:08',
+    eventDate: '2027년 1월 1일 (금) AM 09:00',
     eventLocation: 'Game Room 1808 (상세 주소 개별 안내)',
     hostNote: '본 토큰 화면을 캡처하여 입장 시 호스트에게 제시해 주십시오.'
   },
@@ -33,7 +33,7 @@ export const QUIZ_PRESETS: InvitationConfig[] = [
     hintText: '테이블 위에서 주사위나 카드 등을 활용해 전략과 규칙으로 승부를 겨루는 놀이입니다.',
     validAnswers: ['보드게임'],
     revealMessage: '2027년 1월 1일 Game Room 1808 - New Start - 초대합니다.',
-    eventDate: '2027년 1월 1일 (금) PM 06:08',
+    eventDate: '2027년 1월 1일 (금) AM 09:00',
     eventLocation: 'Game Room 1808 (상세 주소 개별 안내)',
     hostNote: '본 토큰 화면을 캡처하여 입장 시 호스트에게 제시해 주십시오.'
   },
@@ -49,7 +49,7 @@ export const QUIZ_PRESETS: InvitationConfig[] = [
     hintText: '8081을 거꾸로 180도 회전시키면 어떤 네 자리 숫자가 될까요?',
     validAnswers: ['1808'],
     revealMessage: '2027년 1월 1일 Game Room 1808 - New Start - 초대합니다.',
-    eventDate: '2027년 1월 1일 (금) PM 06:08',
+    eventDate: '2027년 1월 1일 (금) AM 09:00',
     eventLocation: 'Game Room 1808 (상세 주소 개별 안내)',
     hostNote: '본 토큰 화면을 캡처하여 입장 시 호스트에게 제시해 주십시오.'
   },
@@ -66,7 +66,7 @@ export const QUIZ_PRESETS: InvitationConfig[] = [
     hintText: '알파벳 순서(A=1, B=2, ..., Z=26)를 숫자로 치환한 암호입니다. 14=N, 5=E, 23=W ...',
     validAnswers: ['NEW START', 'NEWSTART', 'new start', 'newstart'],
     revealMessage: '2027년 1월 1일 Game Room 1808 - New Start - 초대합니다.',
-    eventDate: '2027년 1월 1일 (금) PM 06:08',
+    eventDate: '2027년 1월 1일 (금) AM 09:00',
     eventLocation: 'Game Room 1808 (상세 주소 개별 안내)',
     hostNote: '본 토큰 화면을 캡처하여 입장 시 호스트에게 제시해 주십시오.'
   },
@@ -84,7 +84,7 @@ export const QUIZ_PRESETS: InvitationConfig[] = [
       '디지털 숫자 18:08을 180도 회전시키면 끝자리의 8이 맨 앞의 8로, 0은 0으로, 8은 8로, 맨 앞의 1은 끝자리 1로 바뀌어 8081이 됩니다.',
     validAnswers: ['8081', '80:81'],
     revealMessage: '2027년 1월 1일 Game Room 1808 - New Start - 초대합니다.',
-    eventDate: '2027년 1월 1일 (금) PM 06:08',
+    eventDate: '2027년 1월 1일 (금) AM 09:00',
     eventLocation: 'Game Room 1808 (상세 주소 개별 안내)',
     hostNote: '본 토큰 화면을 캡처하여 입장 시 호스트에게 제시해 주십시오.'
   },
@@ -102,7 +102,7 @@ export const QUIZ_PRESETS: InvitationConfig[] = [
       '격자 위를 드래그해 합계가 10이 되는 영역을 찾아보세요. 10이 들어있는 구역(각 3개), 4와 6 구역(6개), 5와 5 구역(6개)을 모두 세어보세요.',
     validAnswers: ['18'],
     revealMessage: '2027년 1월 1일 Game Room 1808 - New Start - 초대합니다.',
-    eventDate: '2027년 1월 1일 (금) PM 06:08',
+    eventDate: '2027년 1월 1일 (금) AM 09:00',
     eventLocation: 'Game Room 1808 (상세 주소 개별 안내)',
     hostNote: '본 토큰 화면을 캡처하여 입장 시 호스트에게 제시해 주십시오.'
   }

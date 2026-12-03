@@ -8,7 +8,7 @@ import { InvitationConfig } from './types/invitation';
 
 type WorkspaceMode = 'preview' | 'studio';
 
-const EVENT_META_KEY = 'gameroom_1808_event_meta_v1';
+const EVENT_META_KEY = 'gameroom_1808_event_meta_v2';
 const LAST_PRESET_KEY = 'gameroom_1808_last_preset_v1';
 const BGM_SRC = `${import.meta.env.BASE_URL}assets/aistudio/Neon_Tension_cdaea169.mp3`;
 
