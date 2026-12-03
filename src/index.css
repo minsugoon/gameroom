@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #09090c;
+    --surface-charcoal: #131318;
+    --surface-elevated: #191920;
+    --gold-primary: #d4af37;
+    --gold-highlight: #f3e5ab;
+    --gold-hairline: rgba(212, 175, 55, 0.24);
+    --text-primary: #f3f2ee;
+    --text-secondary: #9c9ca6;
+  }
+
+  html {
+    background-color: #090a0f;
+    color: var(--text-primary);
+    font-family: 'Manrope', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', 'Noto Sans KR', serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes shakeHorizontal {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-shake {
+  animation: shakeHorizontal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes floatToken {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-token {
+  animation: floatToken 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-float-token {
+    animation: none !important;
+  }
+}

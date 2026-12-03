@@ -1,0 +1,6 @@
+{
+  "name": "Game Room 1808 — Secret Invitation",
+  "description": "The Genius & Devil's Plan style secret invitation quiz with an interactive 1808 token reveal and admin puzzle configuration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
