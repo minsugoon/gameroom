@@ -153,7 +153,7 @@ export const InvitationStage: React.FC<InvitationStageProps> = ({
     }
   };
 
-  const bgmActive = !isMuted && isBgmPlaying;
+  const bgmActive = !isMuted;
 
   return (
     <div className="w-full flex justify-center">
@@ -176,10 +176,11 @@ export const InvitationStage: React.FC<InvitationStageProps> = ({
           </span>
           <button
             type="button"
+            data-bgm-toggle="true"
             onClick={onToggleMute}
             className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-lg text-xs font-medium text-[#9C9CA6] hover:text-[#F3E5AB] hover:bg-white/[0.04] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
-            aria-label={bgmActive ? 'BGM 끄기' : 'BGM 켜기'}
-            title={bgmActive ? 'BGM 끄기' : 'BGM 켜기'}
+            aria-label={bgmActive && isBgmPlaying ? 'BGM 끄기' : 'BGM 켜기'}
+            title={bgmActive && isBgmPlaying ? 'BGM 끄기' : 'BGM 켜기'}
           >
             {bgmActive ? <Volume2 className="w-3.5 h-3.5 text-[#D4AF37]" /> : <VolumeX className="w-3.5 h-3.5" />}
             <span>{bgmActive ? 'BGM ON' : 'BGM OFF'}</span>
@@ -191,7 +192,7 @@ export const InvitationStage: React.FC<InvitationStageProps> = ({
             <h1 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-center text-[#F3F2EE] mt-2 text-balance">
               {config.invitationTitle}
             </h1>
-            <p className="mt-2.5 text-sm text-[#9C9CA6] text-center leading-relaxed break-keep">
+            <p className="mt-2.5 text-sm text-[#9C9CA6] text-center leading-relaxed whitespace-pre-line break-keep">
               {config.subtitle}
             </p>
 

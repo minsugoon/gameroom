@@ -3,35 +3,62 @@ import { Lock, Unlock, Volume2, VolumeX } from 'lucide-react';
 import { HostStudio } from './components/HostStudio';
 import { InvitationStage } from './components/InvitationStage';
 import { StrategicBackdrop } from './components/StrategicBackdrop';
-import { DEFAULT_CONFIG } from './data/presets';
+import { DEFAULT_CONFIG, QUIZ_PRESETS } from './data/presets';
 import { InvitationConfig } from './types/invitation';
 
 type WorkspaceMode = 'preview' | 'studio';
 
-const STORAGE_KEY = 'gameroom_1808_config_v1';
-const BGM_SRC = '/assets/aistudio/Neon_Tension_cdaea169.mp3';
+const EVENT_META_KEY = 'gameroom_1808_event_meta_v1';
+const LAST_PRESET_KEY = 'gameroom_1808_last_preset_v1';
+const BGM_SRC = `${import.meta.env.BASE_URL}assets/aistudio/Neon_Tension_cdaea169.mp3`;
 
-function loadSavedConfig(): InvitationConfig {
+function pickRandomInitialConfig(): InvitationConfig {
+  let lastId: string | null = null;
+  let savedMeta: Partial<Pick<InvitationConfig, 'revealMessage' | 'eventDate' | 'eventLocation' | 'hostNote'>> = {};
+
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_CONFIG;
-    const parsed = JSON.parse(raw) as Partial<InvitationConfig>;
-    if (!parsed || typeof parsed.questionText !== 'string') return DEFAULT_CONFIG;
-    return {
-      ...DEFAULT_CONFIG,
-      ...parsed,
-      validAnswers:
-        Array.isArray(parsed.validAnswers) && parsed.validAnswers.length > 0
-          ? parsed.validAnswers
-          : DEFAULT_CONFIG.validAnswers,
-    };
+    lastId = localStorage.getItem(LAST_PRESET_KEY);
+    const rawMeta = localStorage.getItem(EVENT_META_KEY);
+    if (rawMeta) {
+      savedMeta = JSON.parse(rawMeta);
+    }
   } catch {
-    return DEFAULT_CONFIG;
+    // Storage unavailable
   }
+
+  const candidates = QUIZ_PRESETS.filter((p) => p.id !== lastId);
+  const pool = candidates.length > 0 ? candidates : QUIZ_PRESETS;
+  const chosen = pool[Math.floor(Math.random() * pool.length)] ?? DEFAULT_CONFIG;
+
+  try {
+    localStorage.setItem(LAST_PRESET_KEY, chosen.id);
+  } catch {
+    // Storage unavailable
+  }
+
+  return {
+    ...chosen,
+    revealMessage:
+      typeof savedMeta.revealMessage === 'string' && savedMeta.revealMessage.trim()
+        ? savedMeta.revealMessage
+        : chosen.revealMessage,
+    eventDate:
+      typeof savedMeta.eventDate === 'string' && savedMeta.eventDate.trim()
+        ? savedMeta.eventDate
+        : chosen.eventDate,
+    eventLocation:
+      typeof savedMeta.eventLocation === 'string' && savedMeta.eventLocation.trim()
+        ? savedMeta.eventLocation
+        : chosen.eventLocation,
+    hostNote:
+      typeof savedMeta.hostNote === 'string' && savedMeta.hostNote.trim()
+        ? savedMeta.hostNote
+        : chosen.hostNote,
+  };
 }
 
 export default function App() {
-  const [config, setConfig] = useState<InvitationConfig>(loadSavedConfig);
+  const [config, setConfig] = useState<InvitationConfig>(pickRandomInitialConfig);
   const [mode, setMode] = useState<WorkspaceMode>('preview');
   const [isMuted, setIsMuted] = useState(false);
   const [isBgmPlaying, setIsBgmPlaying] = useState(false);
@@ -41,11 +68,19 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      localStorage.setItem(
+        EVENT_META_KEY,
+        JSON.stringify({
+          revealMessage: config.revealMessage,
+          eventDate: config.eventDate,
+          eventLocation: config.eventLocation,
+          hostNote: config.hostNote,
+        })
+      );
     } catch {
       // Storage unavailable
     }
-  }, [config]);
+  }, [config.revealMessage, config.eventDate, config.eventLocation, config.hostNote]);
 
   const tryStartBgm = useCallback(() => {
     const audio = bgmRef.current;
@@ -62,16 +97,20 @@ export default function App() {
   useEffect(() => {
     tryStartBgm();
 
-    const handleFirstGesture = () => {
+    const handleFirstGesture = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-bgm-toggle]')) return;
       tryStartBgm();
     };
 
-    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
-    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true, capture: true });
+    window.addEventListener('touchstart', handleFirstGesture, { passive: true, capture: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true, capture: true });
 
     return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('keydown', handleFirstGesture);
+      window.removeEventListener('pointerdown', handleFirstGesture, { capture: true });
+      window.removeEventListener('touchstart', handleFirstGesture, { capture: true });
+      window.removeEventListener('keydown', handleFirstGesture, { capture: true });
     };
   }, [tryStartBgm]);
 
@@ -106,8 +145,10 @@ export default function App() {
       <audio
         ref={bgmRef}
         src={BGM_SRC}
+        autoPlay
         loop
         preload="auto"
+        onCanPlay={tryStartBgm}
         onPlay={() => setIsBgmPlaying(true)}
         onPause={() => setIsBgmPlaying(false)}
       />
@@ -229,18 +270,19 @@ export default function App() {
               <span aria-hidden="true">·</span>
               <button
                 type="button"
+                data-bgm-toggle="true"
                 onClick={handleToggleSound}
                 className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-[#F3E5AB] transition-colors cursor-pointer"
               >
-                {!isMuted && isBgmPlaying ? (
+                {!isMuted ? (
                   <>
                     <Volume2 className="w-3.5 h-3.5" />
-                    <span>BGM 재생 중 (끄기)</span>
+                    <span>{isBgmPlaying ? 'BGM ON · 재생 중 (끄기)' : 'BGM ON · 화면 터치 시 재생'}</span>
                   </>
                 ) : (
                   <>
                     <VolumeX className="w-3.5 h-3.5" />
-                    <span>BGM 재생하기</span>
+                    <span>BGM OFF (켜기)</span>
                   </>
                 )}
               </button>
