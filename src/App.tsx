@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Lock, Unlock, Volume2, VolumeX } from 'lucide-react';
+import { Lock, Volume2, VolumeX } from 'lucide-react';
 import { HostStudio } from './components/HostStudio';
 import { InvitationStage } from './components/InvitationStage';
 import { StrategicBackdrop } from './components/StrategicBackdrop';
@@ -153,10 +153,9 @@ export default function App() {
         onPause={() => setIsBgmPlaying(false)}
       />
 
-      {/* 3-Zone Top Bar Contract */}
+      {/* Clean Top Bar */}
       <header className="w-full border-b border-white/[0.08] bg-[#09090C]/75 backdrop-blur-md">
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
             onClick={(e) => {
@@ -168,88 +167,27 @@ export default function App() {
             GAME ROOM 1808
           </a>
 
-          {/* Zone 2: Clean single-line text navigation links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#9C9CA6]">
+          {mode === 'studio' ? (
             <button
               type="button"
               onClick={() => setMode('preview')}
-              className={`whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#F3F2EE] ${
-                mode === 'preview' ? 'text-[#F3E5AB] underline underline-offset-8 decoration-[#D4AF37]' : ''
-              }`}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0A0A0C] text-xs font-bold hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
-              초대장 체험
+              <span>초대장으로 돌아가기</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setMode('studio')}
-              className={`whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#F3F2EE] ${
-                mode === 'studio' ? 'text-[#F3E5AB] underline underline-offset-8 decoration-[#D4AF37]' : ''
-              }`}
-            >
-              문제 설정
-            </button>
-          </nav>
-
-          {/* Zone 3: 1 Primary Action */}
-          <div className="flex items-center shrink-0">
-            {mode === 'preview' ? (
-              <button
-                type="button"
-                onClick={() => setMode('studio')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0A0A0C] text-xs font-bold hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0"
-              >
-                {isAdminUnlocked ? (
-                  <Unlock className="w-3.5 h-3.5" />
-                ) : (
-                  <Lock className="w-3.5 h-3.5" />
-                )}
-                <span>문제 설정</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setMode('preview')}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0A0A0C] text-xs font-bold hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>초대장으로 돌아가기</span>
-              </button>
-            )}
-          </div>
+          ) : (
+            <span className="font-display text-[11px] tracking-[0.22em] text-[#9C9CA6] whitespace-nowrap shrink-0">
+              NEW START · 2027
+            </span>
+          )}
         </div>
       </header>
 
       {/* Main Content */}
       <main
         id="top"
-        className="flex-1 w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-8 sm:py-12 flex flex-col items-center"
+        className="flex-1 w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-8 sm:py-12 flex flex-col items-center justify-center"
       >
-        {/* Workspace Segmented Control */}
-        <div className="mb-8 inline-flex flex-wrap justify-center items-center gap-1 p-1 rounded-xl bg-[#131318] border border-white/[0.08]">
-          <button
-            type="button"
-            onClick={() => setMode('preview')}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              mode === 'preview'
-                ? 'bg-[#D4AF37] text-[#0A0A0C] font-bold'
-                : 'text-[#9C9CA6] hover:text-[#F3F2EE]'
-            }`}
-          >
-            초대장 체험
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode('studio')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-              mode === 'studio'
-                ? 'bg-[#D4AF37] text-[#0A0A0C] font-bold'
-                : 'text-[#9C9CA6] hover:text-[#F3F2EE]'
-            }`}
-          >
-            {!isAdminUnlocked && <Lock className="w-3.5 h-3.5" />}
-            <span>문제 설정 (관리자)</span>
-          </button>
-        </div>
-
         {mode === 'preview' ? (
           <div className="w-full flex flex-col items-center">
             <InvitationStage
@@ -302,13 +240,23 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Footer */}
+      {/* Quiet Footer with single [관리자] button */}
       <footer className="w-full border-t border-white/[0.06] py-5 px-5 sm:px-8">
-        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#9C9CA6]">
+        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9C9CA6]">
           <span className="font-display tracking-[0.16em] text-[#D4AF37]/80">
             GAME ROOM 1808
           </span>
-          <span>2027년 1월 1일 · Game Room 1808 · New Start</span>
+          <div className="flex items-center gap-4">
+            <span>2027년 1월 1일 · Game Room 1808 · New Start</span>
+            <button
+              type="button"
+              onClick={() => setMode((prev) => (prev === 'studio' ? 'preview' : 'studio'))}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/[0.1] text-xs font-medium text-[#9C9CA6] hover:text-[#F3E5AB] hover:border-[#D4AF37]/50 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Lock className="w-3 h-3" />
+              <span>관리자</span>
+            </button>
+          </div>
         </div>
       </footer>
     </div>
